@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cambridge Stage 8 (Units 1–4) – Ms Lâm Oanh</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2d2250;--card:#ffffffee;--pur:#8854C0;--ok:#00D26A;--bad:#FF4757}
+*{box-sizing:border-box}
+html{scroll-padding-top:60px}
+body{margin:0;font-family:'Nunito','Quicksand',sans-serif;font-weight:600;color:var(--ink);min-height:100vh;
+background:linear-gradient(120deg,#8854C0,#FDCB6E,#00C9A7,#FF8FB1,#8854C0);background-size:400% 400%;animation:flow 18s ease infinite;
+padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@keyframes flow{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+#pat{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;mix-blend-mode:soft-light;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><text x='10' y='50' font-size='38'>⭐</text><text x='120' y='90' font-size='36'>🌸</text><text x='30' y='150' font-size='36'>🍓</text><text x='140' y='200' font-size='38'>☁️</text><text x='80' y='225' font-size='34'>🐱</text><text x='190' y='40' font-size='30'>🍊</text></svg>");animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:240px 240px}}
+#timer{position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0));z-index:20;background:#fff;border:3px solid var(--pur);border-radius:16px;padding:4px 12px;font-weight:800;box-shadow:0 4px 0 var(--pur)}
+header{position:relative;z-index:1;text-align:center;padding:10px 90px 0;font-size:13px;color:#fff;text-shadow:0 1px 3px #0006}
+header b{font-size:15px;display:block}
+main{position:relative;z-index:1;max-width:1150px;margin:8px auto 90px;padding:0 10px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 0 #0002}
+h2{margin:0 0 6px;font-size:20px}h3{margin:10px 0 4px;font-size:16px}
+.ins{font-size:14px;background:#fff7d6;border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.q{padding:10px;border-radius:16px;margin:8px 0;border:3px solid transparent}
+.q.ok{border-color:var(--ok);background:#e6fff1}.q.bad{border-color:var(--bad);background:#ffecee}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.opt{font:inherit;font-weight:800;color:var(--ink);background:#fff;border:3px solid #d8cdf0;border-radius:18px;padding:10px;cursor:pointer;box-shadow:0 5px 0 #c3b3e6;text-align:left;transition:.15s}
+.opt:hover{transform:scale(1.04)}
+.opt.sel{background:var(--pur);color:#fff;border-color:#6a3aa0;box-shadow:0 5px 0 #5a2f8a}
+.opt.right{background:var(--ok);color:#fff;border-color:#00a553;box-shadow:0 5px 0 #00a553}
+.opt.wrong{background:var(--bad);color:#fff;border-color:#c93342;box-shadow:0 5px 0 #c93342;animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.locked .opt,.locked input{pointer-events:none}
+input.blank{font:inherit;font-weight:800;border:0;border-bottom:3px dashed var(--pur);background:#f4edff;border-radius:10px;padding:4px 8px;min-width:230px;max-width:100%;color:var(--ink)}
+.wd{display:inline-block;background:var(--pur);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;margin-left:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.side{position:sticky;top:56px;max-height:calc(100vh - 70px);overflow:auto;background:#fff;border-radius:16px;padding:12px;border:3px solid #eadcff}
+.notice{background:#fffbe8;border:3px dashed #FDCB6E;border-radius:14px;padding:10px;line-height:1.5}
+.chip{display:inline-block;margin:4px;padding:8px 12px;background:#fff;border:3px solid #d8cdf0;border-radius:16px;box-shadow:0 4px 0 #c3b3e6;cursor:grab;font-weight:800;user-select:none}
+.chip.pick{background:var(--pur);color:#fff}.chip.used{opacity:.3}
+.slot{display:inline-block;min-width:120px;text-align:center;padding:2px 8px;border-bottom:3px dashed var(--pur);background:#f4edff;border-radius:10px;font-weight:800;cursor:pointer}
+.slot.f{background:#e3d2ff}.slot.ok{background:var(--ok);color:#fff}.slot.bad{background:var(--bad);color:#fff;animation:shake .5s}
+.fb{display:none;font-size:14px;margin-top:6px;line-height:1.5}
+.q.ok .fb,.q.bad .fb{display:block}
+#gapfb{display:none}
+.review #gapfb{display:block}
+.btn{font:inherit;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(#ff7eb3,#ff4f9a);border:0;border-radius:22px;padding:14px 36px;box-shadow:0 7px 0 #c2307a;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #c2307a}
+#fab{display:none;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0));z-index:20;font-size:15px;padding:10px 18px}
+.review #fab{display:block}
+#modal{display:none;position:fixed;inset:0;z-index:50;background:#0007;overflow:auto;padding:16px}
+#modal .box{background:#fff;max-width:760px;margin:0 auto;border-radius:26px;padding:20px;box-shadow:0 10px 0 #0003}
+.score{font-size:44px;font-weight:800;text-align:center;color:var(--pur)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}
+.lv{border-radius:10px;padding:2px 8px;color:#fff;font-weight:800;font-size:12px;white-space:nowrap}
+.cf{position:fixed;top:-20px;width:10px;height:14px;z-index:99;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:820px){.split{grid-template-columns:1fr}.side{position:static;max-height:none}header{padding:10px 8px 0 96px;text-align:left}}
+</style></head><body>
+<div id="pat"></div>
+<div id="timer">⏰ 40:00</div>
+<header><b>ENGLISH PRACTICE TEST – CAMBRIDGE STAGE 8 (UNITS 1–4)</b>Giáo viên tạo: Ms Lâm Oanh</header>
+<main id="main"></main>
+<button class="btn" id="fab" onclick="showReport()">📊 Xem báo cáo</button>
+<div id="modal"><div class="box" id="rep"></div></div>
+<script>
+const shuffleArray=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>(s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/\.$/,'').trim();
+const T={v:'Từ vựng (Vocabulary)',g:'Ngữ pháp (Grammar)',w:'Điền từ Word Bank (Gap Fill)',k:'Viết lại câu (Key Word Transformation)',r1:'Đọc hiểu thông báo ngắn',r2:'Đọc hiểu bài dài – hoàn thành câu'};
+const CAUSE={v:'Thường do hổng từ vựng chủ đề (Knowledge Gap): chưa nắm nghĩa và các cụm từ đi cùng (collocation). Hãy học từ theo cụm và đặt câu.',
+g:'Thường do hổng ngữ pháp (Grammar Gap) ở câu bị động, câu điều kiện, mệnh đề quan hệ, so sánh. Hãy ôn lại công thức và làm thêm bài tập cùng dạng.',
+w:'Có thể do hổng từ vựng hoặc thiếu kỹ năng làm bài: cần xác định từ loại (danh từ, động từ, tính từ) của chỗ trống trước khi chọn từ.',
+k:'Thường do hổng cấu trúc (Grammar Gap) hoặc ẩu (Careless): sai chính tả, quên chia động từ, hoặc dùng quá 5 từ. Hãy kiểm tra lại số từ và từ cho sẵn.',
+r1:'Thường do thiếu kỹ năng làm bài (Skill Deficit): chưa gạch chân từ khóa trong câu hỏi rồi quét (scan) lại thông báo, nên bị đáp án gây nhiễu đánh lừa.',
+r2:'Thường do thiếu kỹ năng Scan/Skim hoặc ẩu: cần tìm từ khóa trong câu rồi đối chiếu bài đọc, chép đúng nguyên văn và không quá 3 từ.'};
+const Q={};let locked=false,gapSel=null;
+const tagOf=n=>n<=10?'v':n<=20?'g':n<=30?'w':n<=40?'k':n<=45?'r1':'r2';
+function mc(n,q,opts,ai,ex){const sh=shuffleArray(opts);Q[n]={t:'mc',ans:[opts[ai]],sh,u:'',ex};
+return `<div class="q" id="q${n}"><div><b>${n}.</b> ${q}</div><div class="opts">${sh.map((o,i)=>`<button class="opt" data-n="${n}" data-i="${i}">${'ABCD'[i]}. ${o}${n<=10&&VI[o]?` <small style="font-weight:600;font-size:12px;opacity:.85">(${VI[o]})</small>`:''}</button>`).join('')}</div><div class="fb" id="fb${n}"></div></div>`}
+function mc3(n,notice,q,opts,ai,ex){const sh=shuffleArray(opts);Q[n]={t:'mc',ans:[opts[ai]],sh,u:'',ex};
+return `<div class="q" id="q${n}"><div class="split"><div class="notice"><b>${n}.</b><br>${notice}</div><div><div>${q}</div><div class="opts" style="grid-template-columns:1fr">${sh.map((o,i)=>`<button class="opt" data-n="${n}" data-i="${i}">${'ABC'[i]}. ${o}</button>`).join('')}</div></div></div><div class="fb" id="fb${n}"></div></div>`}
+function kw(n,s,w,pre,post,ans,ex){Q[n]={t:'txt',ans,u:'',ex};
+return `<div class="q" id="q${n}"><div><b>${n}.</b> ${s} <span class="wd">${w}</span></div><div style="margin-top:6px">${pre} <input class="blank" data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false"> ${post}</div><div class="fb" id="fb${n}"></div></div>`}
+function fill(n,s,ans,ex){Q[n]={t:'txt',ans:[ans],u:'',ex};
+return `<div class="q" id="q${n}"><div><b>${n}.</b> ${s.replace('______________________',`<input class="blank" data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</div><div class="fb" id="fb${n}"></div></div>`}
+
+const A=[
+["Being ______ gives young people a significant advantage when applying for international jobs in the future.",["isolated","bilingual","opaque","drab"],1,"Bilingual là biết hai ngôn ngữ, giúp có lợi thế khi xin việc quốc tế. Isolated là bị cô lập, opaque là mờ đục, drab là xám xịt buồn tẻ."],
+["Only a small ______ of the local population speaks the ancient dialect as their first language.",["majority","percentage","fluency","confidence"],1,"Cụm a small percentage of là một tỉ lệ nhỏ. Majority là đa số nên không đi với small, còn fluency và confidence không chỉ số lượng."],
+["In many cultures, maintaining ______ during a conversation shows that you are paying attention and being honest.",["eye contact","product placement","brand loyalty","print media"],0,"Maintain eye contact là giữ giao tiếp bằng mắt, thể hiện sự chú ý và trung thực. Ba đáp án còn lại thuộc chủ đề quảng cáo."],
+["The framework of this modern skyscraper was made of strong ______ so that it could withstand high winds.",["cement","timber","steel","brick"],2,"Khung nhà chọc trời chịu gió lớn thường làm bằng thép (steel). Timber là gỗ, brick là gạch, cement chỉ là xi măng nên không đủ chắc để làm khung."],
+["If your house had better ______, you wouldn't spend so much money on heating during the winter.",["ventilation","insulation","hardware","layout"],1,"Insulation là cách nhiệt, giúp giữ ấm và tiết kiệm tiền sưởi. Ventilation là thông gió nên không giúp giảm chi phí sưởi."],
+["Artists painted the ______ of several drab concrete buildings in bright colours to transform the neighbourhood.",["facades","basements","attics","corridors"],0,"Facade là mặt tiền bên ngoài của tòa nhà, nơi nghệ sĩ có thể sơn màu cho cả khu phố nhìn thấy. Basement, attic, corridor đều ở bên trong."],
+["Local residents were very enthusiastic ______ planting flowers and painting a giant mural at the train station.",["in","for","about","on"],2,"Cụm cố định be enthusiastic about + V-ing nghĩa là hào hứng với việc gì."],
+["Advertisers often use celebrity ______ to persuade teenagers to buy the latest trainers.",["permission","endorsement","copyright","offence"],1,"Celebrity endorsement là việc người nổi tiếng quảng bá sản phẩm để thuyết phục người mua."],
+["An annoying ______ kept appearing on my laptop screen while I was trying to read the online article.",["hoarding","leaflet","pop-up","carrier bag"],2,"Pop-up là cửa sổ quảng cáo bật lên trên màn hình. Hoarding là biển quảng cáo ngoài trời, leaflet là tờ rơi giấy."],
+["A catchy advertising ______ helps consumers easily remember a brand's core message.",["slogan","nickname","concept","dimension"],0,"Slogan là khẩu hiệu quảng cáo dễ nhớ, truyền tải thông điệp cốt lõi của thương hiệu."],
+["These eco-friendly reusable bags ______ from recycled plastic bottles in a local factory.",["make","are made","are making","made"],1,"Túi được làm ra từ chai nhựa nên dùng câu bị động hiện tại đơn: are made from."],
+["Look at the main square! The old historical theatre ______ by a team of famous architects right now.",["restores","was restored","is being restored","has restored"],2,"Dấu hiệu right now cho thấy hành động đang diễn ra và nhà hát bị tác động, nên dùng bị động hiện tại tiếp diễn: is being restored."],
+["The ancient Roman aqueduct ______ over two thousand years ago using stone arches.",["built","is built","was built","was building"],2,"Over two thousand years ago là quá khứ và cầu máng là vật bị xây, nên dùng bị động quá khứ đơn: was built."],
+["If I ______ the architect of this community centre, I would design a large central courtyard for children.",["am","were","will be","have been"],1,"Câu điều kiện loại 2 (giả định không có thật): If + S + were/V2, S + would + V. Với mọi chủ ngữ dùng were."],
+["I wish I ______ speak three languages fluently so I could travel around the world without a translator.",["can","will","could","am able to"],2,"Wish diễn tả điều ước không có thật ở hiện tại nên lùi thì: can thành could."],
+["We were very ______ after listening to the long, repetitive presentation on traditional print media.",["bored","boring","bore","boredom"],0,"Tính từ đuôi -ed (bored) mô tả cảm xúc của người, còn -ing (boring) mô tả tính chất của sự vật. Ở đây nói về cảm giác của chúng tôi."],
+["This minimalist apartment is much ______ than the classic house we visited yesterday.",["spacious","more spacious","most spacious","as spacious"],1,"Có từ than nên dùng so sánh hơn. Spacious là tính từ dài nên dùng more spacious (much dùng để nhấn mạnh)."],
+["______ traditional newspapers are still popular with older readers, younger target audiences prefer digital marketing.",["Whereas","In order to","Because of","Despite"],0,"Whereas nghĩa là trong khi đó, nối hai mệnh đề đối lập. In order to và Because of/Despite không đi với một mệnh đề đầy đủ ở đây."],
+["The volunteer ______ I spoke at the animal shelter yesterday was extremely helpful and friendly.",["which","whose","to whom","where"],2,"Speak to somebody nên dùng giới từ + whom: to whom I spoke. Which dùng cho vật, whose chỉ sở hữu, where chỉ nơi chốn."],
+["The company decided to ______ using optical illusions in their new poster campaign to attract more attention.",["avoid","hope","agree","plan"],0,"Chỉ avoid đi với V-ing (avoid using). Hope, agree, plan đi với to V."]];
+const VI={isolated:'bị cô lập',bilingual:'song ngữ',opaque:'mờ đục',drab:'xám xịt, buồn tẻ',majority:'đa số',percentage:'tỉ lệ phần trăm',fluency:'sự trôi chảy',confidence:'sự tự tin','eye contact':'giao tiếp bằng mắt','product placement':'quảng cáo lồng ghép sản phẩm','brand loyalty':'lòng trung thành thương hiệu','print media':'báo in',cement:'xi măng',timber:'gỗ xây dựng',steel:'thép',brick:'gạch',ventilation:'sự thông gió',insulation:'sự cách nhiệt',hardware:'phần cứng',layout:'cách bố trí',facades:'mặt tiền',basements:'tầng hầm',attics:'gác mái',corridors:'hành lang',in:'trong',for:'cho',about:'về',on:'trên',permission:'sự cho phép',endorsement:'sự quảng bá, ủng hộ',copyright:'bản quyền',offence:'sự xúc phạm',hoarding:'biển quảng cáo ngoài trời',leaflet:'tờ rơi','pop-up':'cửa sổ quảng cáo bật lên','carrier bag':'túi đựng hàng',slogan:'khẩu hiệu',nickname:'biệt danh',concept:'ý tưởng',dimension:'kích thước'};
+const VBM={bilingual:'song ngữ',outdoor:'ngoài trời',confident:'tự tin',slogan:'khẩu hiệu','eco-friendly':'thân thiện môi trường',decorate:'trang trí',charity:'tổ chức từ thiện',official:'chính thức',commercials:'quảng cáo',friendly:'thân thiện',consumers:'người tiêu dùng',layout:'cách bố trí'};
+const BANK=["bilingual","outdoor","confident","slogan","eco-friendly","decorate","charity","official","commercials","friendly","consumers","layout"];
+const GAP={21:["eco-friendly","Cần tính từ đứng trước danh từ design. Solar panels và recycled wood giúp bảo vệ môi trường nên chọn eco-friendly (thân thiện môi trường)."],22:["layout","Sau the cần danh từ. Layout là cách bố trí của tòa nhà, ở đây đơn giản và dễ theo dõi với thư viện tầng một và phòng nghệ thuật trên lầu."],23:["decorate","Sau help cần động từ nguyên mẫu. Decorate the white walls with paintings nghĩa là trang trí các bức tường trắng bằng tranh."],24:["bilingual","Cần tính từ. Biển báo viết bằng cả tiếng Anh và tiếng Việt là biển báo song ngữ (bilingual)."],25:["official","The official language là ngôn ngữ chính thức, tính từ đứng trước danh từ language."],26:["confident","Sau feel more cần tính từ. Confident (tự tin) hợp nghĩa với việc nói chuyện với bạn mới của học sinh nhút nhát."],27:["outdoor","Cần tính từ đứng trước activities. Yoga và vẽ tranh ở khu vườn lớn là các hoạt động ngoài trời (outdoor)."],28:["slogan","Cần danh từ số ít sau a short, catchy. Learn, Share, and Grow Together! là một khẩu hiệu (slogan)."],29:["commercials","Video commercials là các video quảng cáo ngắn, danh từ số nhiều, được đăng thay cho quảng cáo TV đắt tiền."],30:["charity","Sau a local cần danh từ số ít. Charity là tổ chức từ thiện giúp trẻ em nghèo."]};
+const PASSB=`Our town is building a brand-new community centre for local people. The architects chose an {21} design that uses solar panels and recycled wood to protect the environment. Inside the building, the {22} is very simple and easy to follow, with a big library on the first floor and a bright art room upstairs. Next week, teenage volunteers will help {23} the white walls with colourful paintings of nature.<br><br>Because many international families live in our neighbourhood, all signs inside the centre are {24}, written in both English and Vietnamese. English is also the {25} language used in our weekend speaking club. Joining this club is a great way for shy students to feel more {26} when talking to new friends.<br><br>Outside the building, there is a large garden for {27} activities like yoga and painting. To tell everyone about the opening day, our team created a short, catchy {28}: "Learn, Share, and Grow Together!" We also made a few short video {29} to post on social media instead of using expensive TV adverts. Finally, any money we raise from our opening-day book sale will go directly to a local {30} that helps poor children.`;
+const BANK_X=["contemporary","transform","generosity","consumers","identify","illuminate","volunteer","misunderstand","transparent","commercials","symmetrical","confidence"];
+const GAP_X={21:["volunteer","Sau to cần động từ nguyên mẫu; to volunteer in là tình nguyện tham gia dự án cộng đồng."],22:["transform","Động từ đứng sau trợ từ will/that completely, nghĩa là biến đổi diện mạo khu phố cũ."],23:["generosity","Sau tính từ remarkable cần danh từ; generosity là sự hào phóng với nhau."],24:["contemporary","Tính từ đứng trước danh từ buildings; contemporary buildings là các tòa nhà đương đại."],25:["transparent","Tính từ bổ nghĩa glass walls; tường kính trong suốt để ánh sáng lọt vào."],26:["illuminate","Sau can cần động từ nguyên mẫu; illuminate là chiếu sáng không gian bên trong."],27:["symmetrical","Tính từ bổ nghĩa design, đi cùng balanced; thiết kế cân đối, đối xứng."],28:["consumers","Danh từ số nhiều sau everyday; người tiêu dùng bị biển quảng cáo thu hút."],29:["commercials","TV commercials là quảng cáo truyền hình, đi cùng clever và có thể giải trí người qua đường."],30:["identify","Sau to cần động từ nguyên mẫu; identify là nhận ra các chiêu tiếp thị thuyết phục."]};
+const PASSB_X=`Modern urban planners are constantly looking for creative ways to improve city life. Instead of leaving concrete walls grey and boring, many local councils invite artists and young people to {21} in community art projects that completely {22} the appearance of run-down neighbourhoods. When residents work together, they build mutual trust and show remarkable {23} toward one another, which increases overall happiness in society.<br><br>In terms of architecture, {24} buildings often combine beauty with sustainability. Architects frequently use large {25} glass walls so that natural sunlight can {26} the interior spaces during the day, reducing the need for electricity. Many of these structures also feature a balanced, {27} design that feels harmonious to the human eye.<br><br>At the same time, city streets are filled with digital screens and colourful billboards trying to catch the attention of everyday {28}. While clever TV {29} and street posters can entertain passers-by, people need strong critical thinking skills to {30} persuasive marketing tricks and make smart choices.`;
+const K=[
+[31,"Workers are repairing the steep wooden staircase in the museum at the moment.","BEING","The steep wooden staircase in the museum","at the moment.",["is being repaired"],"Hiện tại tiếp diễn bị động: is being + V3 (is being repaired), tổng 3 từ."],
+[32,"You won't assemble this piece of furniture easily if you don't follow the instructions.","UNLESS","You won't assemble this piece of furniture easily","the instructions.",["unless you follow"],"Unless = if not, nên mệnh đề sau unless ở dạng khẳng định: unless you follow."],
+[33,"It is a pity that our apartment doesn't have a balcony for growing flowers.","ONLY","If","a balcony for growing flowers!",["only our apartment had"],"If only + quá khứ đơn diễn tả tiếc nuối hiện tại: If only our apartment had."],
+[34,"Learning a new language helps improve your brain's flexibility.","IN","Learning a new language is useful","your brain's flexibility.",["in improving"],"Be useful in + V-ing: useful in improving."],
+[35,"Although the weather was bad, the students went out to collect litter in the park.","SPITE","The students went out to collect litter in the park","the bad weather.",["in spite of"],"In spite of + cụm danh từ có nghĩa tương đương Although + mệnh đề."],
+[36,"That is the famous architect. I told you about her eco-friendly concept yesterday.","WHOM","That is the famous architect","you yesterday.",["about whom i told"],"Giới từ đứng trước whom: about whom I told you yesterday (3 từ cộng whom là 4 từ)."],
+[37,"The new minimalist house is more expensive than the classic brick cottage.","AS","The classic brick cottage is","the new minimalist house.",["not as expensive as"],"A đắt hơn B tương đương B không đắt bằng A: not as + adj + as."],
+[38,"They launched the nationwide advertising campaign on social media last month.","WAS","The nationwide advertising campaign","social media last month.",["was launched on"],"Chuyển sang bị động quá khứ đơn: was launched on."],
+[39,"Speaking English in front of a large crowd requires a lot of confidence.","TO","It requires a lot of confidence","in front of a large crowd.",["to speak english"],"Câu giả chủ ngữ It requires ... to V: to speak English."],
+[40,"We left early because we wanted to catch the bus to the department store.","ORDER","We left early","the bus to the department store.",["in order to catch"],"In order to + V chỉ mục đích: in order to catch."]];
+const N=[
+[41,"CITY ART PROJECT – VOLUNTEERS NEEDED! We are transforming the drab concrete walls near Central Station into a colourful community mural this Saturday. All paint and brushes are provided, but please wear old clothes. Under-16s must bring a signed permission form from a parent.","What must teenagers under 16 do if they want to join the project?",["Bring their own painting equipment to the station.","Have written permission from a parent.","Pay a small fee to buy paint and brushes."],1,"Câu cuối nói Under-16s must bring a signed permission form from a parent, tức là cần giấy phép có chữ ký của phụ huynh. Sơn và cọ đã được cung cấp nên A sai, và không nhắc đến phí nên C sai."],
+[42,"From: Maya To: Liam Hey! I'm at the department store looking at those trainers we saw in the TV commercial. They're on sale today, so they're much cheaper than usual! However, they only have bright red left in your size. Should I buy them for you or wait until the black ones arrive next week?","Why did Maya send this message to Liam?",["To ask if he wants her to buy a different colour on sale.","To tell him that the department store has sold out of all trainers.","To complain about the high price of the trainers in the commercial."],0,"Maya hỏi Liam có muốn cô mua giày đỏ đang giảm giá hay đợi giày đen. Cửa hàng vẫn còn giày màu đỏ nên B sai, và giày đang rẻ hơn thường lệ nên C sai."],
+[43,"MUSEUM ARCHITECTURE TOUR Please note that the glass dome and upper balconies are temporarily closed for restoration work. Visitors can still explore the central courtyard and ground-floor galleries at a 20% discount until Friday.","What is true about the museum until Friday?",["All parts of the museum are closed to visitors.","Tickets cost less because some areas are being restored.","Visitors can only enter the glass dome and upper balconies."],1,"Một số khu đang đóng để tu sửa và khách vào các khu còn lại được giảm 20%, nên vé rẻ hơn. A sai vì sân trong và phòng tầng trệt vẫn mở, C sai vì mái vòm và ban công đang đóng."],
+[44,"LANGUAGE EXCHANGE CLUB Want to improve your speaking fluency? Join us every Thursday at 5 PM in the student recreation area! Native speakers of Spanish, French, and Japanese will be there. No need to register in advance—just come along and start chatting!","What do students need to do to attend the Language Exchange Club?",["Sign up on the school noticeboard before Thursday.","Already be fluent in at least two foreign languages.","Simply arrive at the recreation area at 5 PM on Thursday."],2,"Thông báo ghi No need to register in advance, just come along nên chỉ cần đến khu giải trí lúc 5 giờ chiều thứ Năm. A sai vì không cần đăng ký, B không được nhắc đến."],
+[45,"NOTICE: DESIGN COMPETITION Submit your eco-friendly house layout by October 30th. Please ensure all dimensions are clearly marked in metres. Entries copied from existing architects' websites will be disqualified due to copyright rules.","What will cause a student's competition entry to be rejected?",["Using materials that are not eco-friendly.","Copying another architect's work from the internet.","Writing the dimensions in centimetres instead of metres."],1,"Entries copied from existing architects' websites will be disqualified, tức là chép bài của kiến trúc sư khác trên mạng sẽ bị loại. A và C không được nói là lý do bị loại."]];
+const ART=`<p>Every single day, the average consumer is exposed to thousands of advertisements, whether on highway billboards, inside shopping centres, or through pop-ups on smartphones. In the past, companies relied heavily on print media such as newspapers and magazines, alongside traditional television commercials, to promote their products. Today, however, digital marketing has become the most powerful tool for reaching specific target audiences, especially teenagers and young adults.</p>
+<p>One of the cleverest techniques used by modern brands is product placement. Instead of interrupting a film or video game with an obvious advert, companies pay directors to include their drinks, smartphones, or trainers naturally inside a scene. Because viewers are focused on the story, they often absorb the brand identity without even realising they are being persuaded.</p>
+<p>In addition, businesses invest millions of dollars in celebrity endorsements. When a famous athlete or pop star promotes a product on social media, fans often feel a strong desire to copy their style. Research shows that emotional connection plays a huge role in building long-term brand loyalty. For instance, a memorable slogan or a humorous video is far more effective at influencing buyers than a simple list of product features.</p>
+<p>However, young consumers are becoming much more aware of these strategies. Many teenagers now use ad-blocking software to stop annoying pop-ups, and they frequently check online reviews from ordinary buyers before spending their money. As a result, companies must be more honest and creative than ever if they want to earn the trust of modern shoppers.</p>`;
+const S=[
+[46,"Previously, businesses mainly used television commercials and ______________________ to advertise what they sold.","print media","Đoạn 1: companies relied heavily on print media ..., alongside traditional television commercials."],
+[47,"To reach young people and teenagers effectively, brands now depend mostly on ______________________.","digital marketing","Đoạn 1: digital marketing has become the most powerful tool for reaching specific target audiences, especially teenagers."],
+[48,"Through ______________________, products appear naturally inside movies or games rather than as separate adverts.","product placement","Đoạn 2: product placement là việc đưa sản phẩm vào cảnh phim hoặc trò chơi một cách tự nhiên."],
+[49,"Brands spend ______________________ hiring famous sports stars and singers to promote their items.","millions of dollars","Đoạn 3: businesses invest millions of dollars in celebrity endorsements (3 từ)."],
+[50,"Before purchasing products, many young shoppers read ______________________ written by everyday customers.","online reviews","Đoạn 4: they frequently check online reviews from ordinary buyers."]];
+
+let h=`<div class="card"><h2>PART 1: USE OF ENGLISH (40 QUESTIONS)</h2><h3>Section A: Multiple-choice Cloze (Questions 1–20)</h3><div class="ins">Choose the best option (A, B, C, or D) to complete each sentence.</div>`;
+A.forEach((a,i)=>h+=mc(i+1,a[0],a[1],a[2],a[3]));
+h+=`</div><div class="card"><h3>Section B: Word Bank Gap Fill (Questions 21–30) (Bản dễ hơn)</h3><div class="ins">Complete the passage below using the correct words from the box. There are TWO extra words that you do not need to use. (Kéo thả từ vào ô trống, hoặc bấm vào từ rồi bấm vào ô trống. Bấm vào ô đã điền để bỏ từ ra.)</div><div class="split"><div><h3>A New Community Centre for Everyone</h3><div style="line-height:2.2">${PASSB.replace(/\{(\d+)\}/g,(m,n)=>`(${n}) <span class="slot" data-n="${n}">______</span>`)}</div></div><div class="side"><b>WORD BANK:</b><div id="bank">${shuffleArray(BANK).map(w=>`<span class="chip" draggable="true" data-w="${w}">${w}<br><small style="font-weight:600;font-size:11px">${VBM[w]}</small></span>`).join('')}</div></div></div><div id="gapfb"><h3>Giải thích câu 21–30</h3>${Object.keys(GAP).map(n=>{Q[n]={t:'gap',ans:[GAP[n][0]],u:'',ex:GAP[n][1]};return `<div class="q" id="q${n}"><div class="fb" id="fb${n}"></div></div>`}).join('')}</div></div>`;
+h+=`<div class="card"><h3>Section C: Key Word Transformation (Questions 31–40)</h3><div class="ins">Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use NO MORE THAN FIVE WORDS, including the word given.</div>`;
+K.forEach(k=>h+=kw(...k));
+h+=`</div><div class="card"><h2>PART 2: READING (10 QUESTIONS)</h2><h3>Passage 1: Short Notices and Messages (Questions 41–45)</h3><div class="ins">Read the five short texts below. For each question, choose the correct option (A, B, or C).</div>`;
+N.forEach(x=>h+=mc3(...x));
+h+=`</div><div class="card"><h3>Passage 2: Long Article &amp; Sentence Completion (Questions 46–50)</h3><div class="ins">Read the article below about modern advertising and complete the sentences (46–50). Write NO MORE THAN THREE WORDS AND/OR A NUMBER from the text for each answer.</div><div class="split"><div class="side"><h3>How Modern Advertising Shapes Our Choices</h3>${ART}</div><div><div class="ins">Complete the sentences below using NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage.</div>${S.map(s=>fill(...s)).join('')}</div></div></div>
+<div style="text-align:center"><button class="btn" id="submit" onclick="submitTest()">NỘP BÀI</button></div>`;
+$=s=>document.querySelector(s);
+document.getElementById('main').innerHTML=h;
+
+// interactions
+document.addEventListener('click',e=>{
+ if(locked)return;
+ const o=e.target.closest('.opt');
+ if(o){const n=o.dataset.n;Q[n].u=Q[n].sh[o.dataset.i];document.querySelectorAll(`.opt[data-n="${n}"]`).forEach(b=>b.classList.toggle('sel',b===o));return}
+ const c=e.target.closest('.chip');
+ if(c){gapSel=gapSel===c.dataset.w?null:c.dataset.w;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('pick',x.dataset.w===gapSel));return}
+ const s=e.target.closest('.slot');
+ if(s){const n=s.dataset.n;if(gapSel){place(n,gapSel);gapSel=null}else place(n,'');}
+});
+document.addEventListener('input',e=>{if(e.target.matches('input.blank'))Q[e.target.dataset.n].u=e.target.value});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip');if(c)e.dataTransfer.setData('text/plain',c.dataset.w)});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.slot'))e.preventDefault()});
+document.addEventListener('drop',e=>{const s=e.target.closest&&e.target.closest('.slot');if(s&&!locked){e.preventDefault();place(s.dataset.n,e.dataTransfer.getData('text/plain'))}});
+function place(n,w){
+ if(w)for(const k in GAP)if(Q[k].u===w)Q[k].u='';
+ Q[n].u=w;
+ document.querySelectorAll('.slot').forEach(s=>{const v=Q[s.dataset.n].u;s.textContent=v||'______';s.classList.toggle('f',!!v)});
+ const used=Object.keys(GAP).map(k=>Q[k].u);
+ document.querySelectorAll('.chip').forEach(c=>{c.classList.remove('pick');c.classList.toggle('used',used.includes(c.dataset.w))});
+}
+
+// timer
+let left=40*60,tm=setInterval(()=>{left--;const m=Math.floor(left/60),s=left%60;$('#timer').textContent='⏰ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0)submitTest()},1000);
+
+// sound & confetti
+let AC;function tone(f,t,d,type='sine'){AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.25,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d)}
+const ding=()=>{tone(880,0,.25);tone(1320,.12,.5)};
+const teo=()=>{tone(400,0,.18,'square');tone(330,.2,.18,'square');tone(260,.4,.3,'square')};
+function confetti(){const cols=['#8854C0','#FDCB6E','#00C9A7','#FF8FB1','#00D26A','#54a0ff'];for(let i=0;i<90;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%6];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+
+// grading
+let result=null;
+function submitTest(){
+ if(locked)return;locked=true;clearInterval(tm);
+ document.getElementById('main').classList.add('locked','review');document.body.classList.add('review');
+ const stat={};let total=0,good=0;
+ for(let n=1;n<=50;n++){
+  const q=Q[n],t=tagOf(n);stat[t]=stat[t]||{ok:0,all:0,wrong:[]};
+  const ok=q.ans.some(a=>norm(a)===norm(q.u));q.ok=ok;total++;stat[t].all++;
+  if(ok){good++;stat[t].ok++}else stat[t].wrong.push(n);
+  const el=document.getElementById('q'+n);el.classList.add(ok?'ok':'bad');
+  const mine=q.u?q.u:'(chưa trả lời)';
+  document.getElementById('fb'+n).innerHTML=`<div>${n>=21&&n<=30?`<b>Câu ${n}.</b> `:''}${ok?'✅ <b>Chính xác!</b>':'❌ <b>Chưa đúng.</b>'} Bài làm của em: <b style="color:${ok?'#00a553':'#d32f3f'}">${mine}</b>${ok?'':` · Đáp án đúng: <b style="color:#00a553">${q.ans[0]}</b>`}</div><div>💡 <b>Vì sao đúng:</b> ${q.ex}</div>${ok?'':`<div>🔎 <b>Vì sao sai:</b> ${q.u?`đáp án "${q.u}" không phù hợp với yêu cầu của câu này, hãy đối chiếu lại với phần giải thích trên.`:'em chưa trả lời câu này.'}</div>`}`;
+  if(q.t==='mc')document.querySelectorAll(`.opt[data-n="${n}"]`).forEach(b=>{b.classList.remove('sel');const v=q.sh[b.dataset.i];if(q.ans[0]===v)b.classList.add('right');else if(v===q.u)b.classList.add('wrong')});
+  if(q.t==='gap'){const s=document.querySelector(`.slot[data-n="${n}"]`);s.classList.add(ok?'ok':'bad');if(!ok)s.textContent=(q.u||'______')+' ➜ '+q.ans[0]}
+  if(q.t==='txt'){const i=document.querySelector(`input[data-n="${n}"]`);i.style.background=ok?'#b9f5d3':'#ffc9cf';if(!ok)i.value=(q.u||'')}
+ }
+ result={good,total,stat};
+ document.getElementById('submit').disabled=true;
+ good/total>=.5?(ding(),confetti()):teo();
+ showReport();
+}
+function showReport(){
+ const {good,total,stat}=result;const pct=Math.round(good/total*100);
+ let msg=pct>=80?'Tuyệt vời! Em làm bài rất xuất sắc, hãy tiếp tục phát huy nhé! 🌟':pct>=50?'Em làm khá tốt rồi! Chỉ cần ôn thêm một chút các phần còn nhầm lẫn là sẽ giỏi hơn nữa. 💪':'Đừng buồn nhé! Hãy xem lại phần giải thích từng câu và luyện tập thêm, lần sau em sẽ tiến bộ rất nhanh! 🌈';
+ let rows='',strong=[],weak=[],mid=[],causes='';
+ for(const t in stat){const s=stat[t],p=Math.round(s.ok/s.all*100);
+  const lv=p>80?['Đã nắm chắc','#00a553']:p>=50?['Chưa ổn định','#e69500']:['Hổng kiến thức','#d32f3f'];
+  rows+=`<tr><td>${T[t]}</td><td>${s.ok}/${s.all} (${p}%)</td><td><span class="lv" style="background:${lv[1]}">${lv[0]}</span></td><td>${s.wrong.join(', ')||'Không có'}</td></tr>`;
+  (p>80?strong:p>=50?mid:weak).push(`${T[t]} (${p}%)`);
+  if(p<=80)causes+=`<p><b>${T[t]} – đúng ${p}%:</b> ${CAUSE[t]}</p>`}
+ document.getElementById('rep').innerHTML=`<h2 style="text-align:center;margin:0">🎉 BÁO CÁO NĂNG LỰC</h2><div class="score">${good}/${total}</div><p style="text-align:center;font-size:18px">${msg}</p>
+ <table><tr><th>Mảng kiến thức</th><th>Kết quả</th><th>Mức độ</th><th>Câu sai</th></tr>${rows}</table>
+ <h3>1. Điểm mạnh (Đã nắm chắc)</h3><p>${strong.join('; ')||'Chưa có mảng nào đạt trên 80%, em hãy bắt đầu củng cố từng phần nhé.'}</p>
+ <h3>2. Điểm yếu (Chưa ổn định hoặc hổng kiến thức)</h3><p>${[...mid,...weak].join('; ')||'Em không có mảng nào yếu.'}</p>
+ <h3>3. Phân tích nguyên nhân gốc rễ</h3>${causes||'<p>Em đã nắm chắc tất cả các mảng. Chỉ cần cẩn thận để tránh lỗi ẩu.</p>'}
+ <div style="text-align:center;margin-top:12px"><button class="btn" onclick="closeRep()">XEM LẠI BÀI LÀM</button></div>`;
+ document.getElementById('modal').style.display='block';
+}
+function closeRep(){document.getElementById('modal').style.display='none';scrollTo({top:0,behavior:'smooth'})}
+</script></body></html>
